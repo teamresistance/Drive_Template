@@ -52,7 +52,6 @@ jobs:
           DEFAULT_BRANCH: main
           # Run zizmor offline so it never holds this job's write-capable token.
           ACTION_ZIZMOR_ARGUMENTS: --offline
-          DISABLE_ERRORS: true
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           LLM_ADVISOR_ENABLED: >-
             ${{
@@ -89,13 +88,19 @@ jobs:
         run: |
           git config user.name "megalinter-bot"
           git config user.email "129584137+megalinter-bot@users.noreply.github.com"
+          # Hand git the token through a credential helper that reads it from
+          # env, so it never appears in a URL, the command line or .git/config.
+          # The quotes are single on purpose: git expands the variable when it
+          # runs the helper.
+          # shellcheck disable=SC2016
+          git config credential.helper '!f() { echo username=x-access-token; echo "password=${GITHUB_TOKEN}"; }; f'
 
           if [[ -n $(git status -s) ]]; then
             git add .
             git commit -m "Apply lint fixes"
 
             for i in {1..4}; do
-              if git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${HEAD_REF}"; then
+              if git push origin "HEAD:${HEAD_REF}"; then
                 echo "✅ MegaLinter fixes pushed successfully"
                 break
               else
