@@ -22,7 +22,6 @@ jobs:
     permissions:
       checks: write # test-reporter publishes results as a check
       contents: read # check out the code
-      pull-requests: write # not in test-reporter's documented permissions; review
 
     steps:
       - name: Check out repo

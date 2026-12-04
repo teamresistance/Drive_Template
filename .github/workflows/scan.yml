@@ -64,9 +64,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       actions: read # CodeQL reads workflow run metadata
-      checks: write # not in CodeQL's documented permissions; review
       contents: read # check out the code
-      pull-requests: write # not in CodeQL's documented permissions; review
       security-events: write # CodeQL uploads code scanning results
 
     strategy:
