@@ -46,6 +46,10 @@ jobs:
         uses: oxsecurity/megalinter/flavors/java@f2fe8c1cba37091848df3e524066c8c23ef353ed # v10.2.0
         env:
           VALIDATE_ALL_CODEBASE: false
+          # Diff against the origin/main that the full-depth checkout already
+          # fetched. Without this MegaLinter fetches origin/HEAD, which fails in
+          # a private repo now that checkout does not persist credentials.
+          DEFAULT_BRANCH: main
           # Run zizmor offline so it never holds this job's write-capable token.
           ACTION_ZIZMOR_ARGUMENTS: --offline
           DISABLE_ERRORS: true
