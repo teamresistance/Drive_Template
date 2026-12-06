@@ -1,0 +1,7 @@
+# actionlint's list of permission scopes predates "code-quality", which
+# GitHub accepts and upload-code-coverage needs (the Coverage job runs with
+# it). Ignore only that message, only where the scope is granted.
+paths:
+  .github/workflows/scan.yml:
+    ignore:
+      - 'unknown permission scope "code-quality"'
