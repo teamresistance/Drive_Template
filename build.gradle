@@ -70,6 +70,8 @@ def deployArtifact = deploy.targets.roborio.artifacts.frcJava
 wpi.java.debugJni = false
 
 // Set this to true to enable desktop support.
+// Read by the WPILib VS Code extension, not by Gradle.
+// groovylint-disable-next-line UnusedVariable
 def includeDesktopSupport = true
 
 // Defining my dependencies. In this case, WPILib (+ friends), and vendor libraries.
