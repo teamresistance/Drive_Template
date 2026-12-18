@@ -76,6 +76,10 @@ def includeDesktopSupport = true
 
 // Defining my dependencies. In this case, WPILib (+ friends), and vendor libraries.
 // Also defines JUnit 5.
+repositories {
+    maven { url 'https://jitpack.io' }
+}
+
 dependencies {
     annotationProcessor wpi.java.deps.wpilibAnnotations()
     implementation wpi.java.deps.wpilib()
@@ -83,6 +87,7 @@ dependencies {
     // Drop this once GradleRIO ships a patched Jackson.
     implementation platform('com.fasterxml.jackson:jackson-bom:2.21.7')
     implementation wpi.java.vendor.java()
+    implementation 'com.github.edanliahovetsky:BLine-Lib:v0.9.3'
     implementation files('libs/Jama-1.0.3.jar')
 
     roborioDebug wpi.java.deps.wpilibJniDebug(wpi.platforms.roborio)
