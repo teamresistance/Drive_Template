@@ -81,7 +81,7 @@ dependencies {
     implementation wpi.java.deps.wpilib()
     // WPILib 2026 pins Jackson 2.19.2, which has open security advisories.
     // Drop this once GradleRIO ships a patched Jackson.
-    implementation platform('com.fasterxml.jackson:jackson-bom:2.21.7')
+    implementation platform('com.fasterxml.jackson:jackson-bom:2.23.1')
     implementation wpi.java.vendor.java()
     implementation files('libs/Jama-1.0.3.jar')
 
