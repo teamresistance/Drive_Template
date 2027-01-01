@@ -212,7 +212,7 @@ spotless {
             exclude "**/build/**", "**/build-*/**"
         }
         toggleOffOn()
-        googleJavaFormat()
+        googleJavaFormat("1.30.0")
         removeUnusedImports()
         trimTrailingWhitespace()
         endWithNewline()
