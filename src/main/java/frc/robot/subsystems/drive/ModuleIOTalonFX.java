@@ -115,7 +115,8 @@ public class ModuleIOTalonFX implements ModuleIO {
           case SyncCANcoder -> FeedbackSensorSourceValue.SyncCANcoder;
           default ->
               throw new IllegalArgumentException(
-                  "You are using an unsupported swerve configuration, which this template does not support without manual customization.");
+                  "You are using an unsupported swerve configuration, which this template does not"
+                      + " support without manual customization.");
         };
     turnConfig.Feedback.RotorToSensorRatio = constants.SteerMotorGearRatio;
     turnConfig.MotionMagic.MotionMagicCruiseVelocity = 100.0 / constants.SteerMotorGearRatio;
